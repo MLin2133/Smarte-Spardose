@@ -51,7 +51,6 @@ Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingewor
 
 ![Anschlussplan Smarte Spardose Pro](Anschlussplan.svg)
 
-```
 
 ### Münzprüfer (`CH-926` / `HX-916`) auf Euro-Münzen programmieren
 * **Schalterstellung:** Oberer Schiebeschalter auf **`NO`** (*Normally Open*), unterer Schiebeschalter auf **`FAST` (20 ms)** oder **`MEDIUM` (50 ms)**.
