@@ -49,6 +49,9 @@ Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingewor
 | **SG90 Micro-Servo** | Signal (Orange) | Pegelwandler `HV3` | 5V-Versorgung; entkoppeltes Signal an `TX` |
 | **WS2812B LED** | DIN / 5V / GND | `D4` / `5V` / `G` | Fortschritts-LED rechts neben dem Display |
 
+![Anschlussplan Smarte Spardose Pro](Anschlussplan.svg)
+
+
 ### Skizze: `10 kΩ` Pullup-Widerstand am Münzprüfer (`COIN`)
 ```text
 5V (HV) o----[ 10 kOhm ]----+----o COIN (Weiß vom Münzprüfer)
