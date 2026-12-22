@@ -51,12 +51,6 @@ Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingewor
 
 ![Anschlussplan Smarte Spardose Pro](Anschlussplan.svg)
 
-
-### Skizze: `10 kΩ` Pullup-Widerstand am Münzprüfer (`COIN`)
-```text
-5V (HV) o----[ 10 kOhm ]----+----o COIN (Weiß vom Münzprüfer)
-                            |
-                            +----o Pegelwandler HV1  --->  LV1 an Wemos D5
 ```
 
 ### Münzprüfer (`CH-926` / `HX-916`) auf Euro-Münzen programmieren
