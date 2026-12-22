@@ -134,6 +134,14 @@ Künftige Updates lassen sich auf drei Wegen ohne USB-Kabel einspielen:
 
 ---
 
+## ☕ Unterstützung
+
+Wenn dir dieses Projekt gefällt, du es erfolgreich nachgebaut hast und meine Arbeit freiwillig mit einem Kaffee oder etwas Filament unterstützen möchtest, freue ich mich sehr darüber:
+
+[![GitHub Sponsors – Kaffee spendieren](https://shields.io)](https://github.com)
+
+---
+
 ## 🖨️ 3D-Druck-Gehäuse (OpenSCAD)
 
 Für die **Smarte Spardose Pro** steht ein mehrteiliges, passgenaues **3D-Druck-Gehäuse** (`175 × 155 × 215 mm`, `3,0 mm` Wandstärke, `6,0 mm` Außenkanten-Rundung) in **OpenSCAD** zur Verfügung *(stelle sicher, dass **`martin_logo.svg`** beim Rendern im selben Ordner liegt)*:
