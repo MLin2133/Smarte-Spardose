@@ -14,121 +14,90 @@
     </linearGradient>
   </defs>
 
-  <!-- Hintergrund -->
   <rect width="1400" height="1020" fill="#f8fafc"/>
 
-  <!-- Titelbalken -->
   <rect x="20" y="14" width="1360" height="46" rx="10" fill="url(#headerGrad)" filter="url(#shadow)"/>
   <text x="700" y="44" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="700" letter-spacing="0.3">
-    Schaltplan – Smarte Spardose Pro (Wemos D1 Mini, Münzprüfer, OLED, Servo &amp; Ultraschall)
+    Schaltplan &#8211; Smarte Spardose Pro (Wemos D1 Mini, M&#252;nzpr&#252;fer, OLED, Servo &amp; Ultraschall)
   </text>
 
-  <!-- ===================================================================== -->
-  <!-- LEITUNGEN / KABEL (Hinter den Bauteil-Karten für saubere Anschlüsse)  -->
-  <!-- ===================================================================== -->
+  <!-- LEITUNGEN -->
   <g fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-
-    <!-- 1. SCHWARZ: Gemeinsame Masse (GND) -->
+    <!-- 1. SCHWARZ: GND -->
     <g stroke="#1e293b">
-      <!-- 12V Netzteil GND -> LM2596 IN- & Münzprüfer GND -->
-      <path d="M 1175 635 L 1125 635 L 1125 655 L 1080 655"/>
-      <path d="M 1125 635 L 1125 395 L 1145 395"/>
-      <!-- LM2596 OUT- -> Haupt-GND-Schiene (y=685) -->
+      <path d="M 1175 635 L 1134 635 L 1134 655 L 1080 655"/>
+      <path d="M 1134 635 L 1134 395 L 1145 395"/>
       <path d="M 815 655 L 775 655 L 775 685 L 265 685"/>
-      <!-- Wemos G -> Haupt-GND-Schiene -->
       <path d="M 685 580 L 735 580 L 735 685"/>
-      <!-- Pegelwandler GND (LV & HV) -> Haupt-GND-Schiene -->
       <path d="M 815 440 L 790 440 L 790 685"/>
-      <path d="M 1030 440 L 1050 440 L 1050 565 L 790 565"/>
-      <!-- SG90 GND -> Haupt-GND-Schiene -->
+      <path d="M 1030 440 L 1054 440 L 1054 565 L 790 565"/>
       <path d="M 240 650 L 265 650 L 265 685"/>
-      <!-- HC-SR04 GND -> Haupt-GND-Schiene -->
       <path d="M 240 480 L 265 480 L 265 650"/>
-      <!-- Piezo - -> GND -->
       <path d="M 642 265 L 642 335 L 735 335 L 735 580"/>
-      <!-- WS2812B GND -> GND -->
       <path d="M 876 265 L 876 335 L 735 335"/>
-      <!-- OLED GND & KY-040 GND -> GND -->
       <path d="M 104 265 L 104 315 L 342 315 L 342 265"/>
       <path d="M 342 315 L 342 335 L 265 335 L 265 480"/>
     </g>
 
-    <!-- 2. ROT: 5V & 12V Versorgung -->
+    <!-- 2. ROT: 5V & 12V (HV geht sauber nach oben über y=350 zur 5V-Schiene, nicht mehr über HV2) -->
     <g stroke="#dc2626">
-      <!-- 12V Netzteil +12V -> LM2596 IN+ & Münzprüfer +12V -->
-      <path d="M 1175 590 L 1110 590 L 1110 620 L 1080 620"/>
-      <path d="M 1110 590 L 1110 355 L 1145 355"/>
-      <!-- LM2596 5V OUT+ -> 5V Hauptschiene (y=670) -->
+      <path d="M 1175 590 L 1122 590 L 1122 620 L 1080 620"/>
+      <path d="M 1122 590 L 1122 355 L 1145 355"/>
       <path d="M 815 620 L 755 620 L 755 670 L 285 670"/>
-      <!-- Wemos 5V -> 5V Schiene -->
       <path d="M 685 605 L 755 605"/>
-      <!-- Pegelwandler HV & 10k Pullup -> 5V Schiene -->
-      <path d="M 1030 410 L 1090 410 L 1090 605 L 755 605"/>
-      <path d="M 1090 410 L 1090 215"/>
-      <!-- WS2812B 5V -> 5V Schiene -->
-      <path d="M 788 265 L 788 350 L 755 350 L 755 605"/>
-      <!-- HC-SR04 VCC & SG90 VCC -> 5V Schiene -->
+      <path d="M 1030 410 L 1045 410 L 1045 294"/>
+      <path d="M 1045 350 L 755 350 L 755 605"/>
+      <path d="M 788 265 L 788 350"/>
       <path d="M 240 390 L 285 390 L 285 670"/>
       <path d="M 240 580 L 285 580"/>
     </g>
 
-    <!-- 3. ORANGE: 3,3V Versorgung -->
+    <!-- 3. ORANGE: 3,3V (über y=354 geführt, liegt damit sauber ÜBER der Buzzer-Leitung y=365) -->
     <g stroke="#ea580c">
-      <!-- Wemos 3V3 -> OLED VCC, KY-040 VCC & Pegelwandler LV -->
       <path d="M 495 605 L 315 605 L 315 295 L 68 295 L 68 265"/>
       <path d="M 305 265 L 305 295"/>
-      <path d="M 495 605 L 470 605 L 470 365 L 800 365 L 800 410 L 815 410"/>
+      <path d="M 495 605 L 470 605 L 470 354 L 800 354 L 800 410 L 815 410"/>
     </g>
 
-    <!-- 4. GELB: I2C SCL (OLED SCL -> Wemos D1) -->
+    <!-- 4. GELB: SCL (D1) -->
     <path d="M 140 265 L 140 345 L 718 345 L 718 480 L 685 480" stroke="#eab308"/>
 
-    <!-- 5. GRÜN: I2C SDA (OLED SDA -> Wemos D2) -->
+    <!-- 5. GRÜN: SDA (D2) -->
     <path d="M 176 265 L 176 328 L 705 328 L 705 505 L 685 505" stroke="#16a34a"/>
 
-    <!-- 6. BLAU: Drehgeber & Buzzer Signale -->
+    <!-- 6. BLAU: Drehgeber & Buzzer -->
     <g stroke="#2563eb">
-      <!-- KY-040 CLK -> Wemos D6 -->
       <path d="M 379 265 L 379 530 L 495 530"/>
-      <!-- KY-040 DT -> Wemos D7 -->
       <path d="M 416 265 L 416 555 L 495 555"/>
-      <!-- KY-040 SW -> Wemos D3 -->
       <path d="M 453 265 L 453 380 L 695 380 L 695 530 L 685 530"/>
-      <!-- Piezo + -> Wemos D8 -->
       <path d="M 592 265 L 592 365 L 440 365 L 440 580 L 495 580"/>
     </g>
 
-    <!-- 7. VIOLETT: WS2812B DIN -> Wemos D4 -->
+    <!-- 7. VIOLETT: WS2812B DIN (D4) -->
     <path d="M 832 265 L 832 320 L 726 320 L 726 555 L 685 555" stroke="#9333ea"/>
 
-    <!-- 8. HELLGRAU / SILBER: Münzsignal (COIN -> HV1 / 10k Pullup -> LV1 -> Wemos D5) -->
+    <!-- 8. GRAU: COIN (HV1 -> D5) -->
     <g stroke="#64748b">
-      <path d="M 1145 245 L 1065 245 L 1065 470 L 1030 470"/>
-      <path d="M 1065 325 L 1090 325"/>
+      <path d="M 1145 245 L 1072 245 L 1072 470 L 1030 470"/>
       <path d="M 815 470 L 775 470 L 775 390 L 430 390 L 430 505 L 495 505"/>
     </g>
 
-    <!-- 9. TÜRKIS / CYAN: Ultraschall HC-SR04 (TRIG -> D0, ECHO -> HV2 -> LV2 -> RX) -->
+    <!-- 9. TÜRKIS: Ultraschall TRIG & ECHO -->
     <g stroke="#0891b2">
-      <!-- TRIG -> D0 -->
       <path d="M 240 420 L 405 420 L 405 480 L 495 480"/>
-      <!-- ECHO -> HV2 -->
       <path d="M 240 450 L 365 450 L 365 698 L 1045 698 L 1045 500 L 1030 500"/>
-      <!-- LV2 -> RX -->
       <path d="M 815 500 L 765 500 L 765 455 L 685 455"/>
     </g>
 
-    <!-- 10. BRAUN / GOLD: SG90 Servo Signal (SIG -> HV3 -> LV3 -> TX) -->
+    <!-- 10. BRAUN: SG90 Servo (HV3 -> TX) -->
     <g stroke="#b45309">
-      <!-- Servo SIG -> HV3 -->
-      <path d="M 240 615 L 350 615 L 350 706 L 1058 706 L 1058 530 L 1030 530"/>
-      <!-- LV3 -> TX -->
+      <path d="M 240 615 L 350 615 L 350 706 L 1062 706 L 1062 530 L 1030 530"/>
       <path d="M 815 530 L 758 530 L 758 430 L 685 430"/>
     </g>
 
     <!-- Knotenpunkte -->
     <g fill="#1e293b" stroke="none">
-      <circle cx="1125" cy="635" r="4"/>
+      <circle cx="1134" cy="635" r="4"/>
       <circle cx="775" cy="685" r="4"/>
       <circle cx="735" cy="685" r="4"/>
       <circle cx="790" cy="685" r="4"/>
@@ -136,61 +105,51 @@
       <circle cx="342" cy="315" r="4"/>
     </g>
     <g fill="#dc2626" stroke="none">
-      <circle cx="1110" cy="590" r="4"/>
+      <circle cx="1122" cy="590" r="4"/>
       <circle cx="755" cy="605" r="4"/>
-      <circle cx="1090" cy="410" r="4"/>
+      <circle cx="1045" cy="350" r="4"/>
+      <circle cx="788" cy="350" r="4"/>
       <circle cx="285" cy="580" r="4"/>
     </g>
     <g fill="#ea580c" stroke="none">
       <circle cx="315" cy="295" r="4"/>
       <circle cx="470" cy="605" r="4"/>
     </g>
-    <circle cx="1065" cy="325" r="4" fill="#64748b" stroke="none"/>
   </g>
 
-  <!-- ===================================================================== -->
-  <!-- BAUTEIL-KARTEN & GRAFIKEN                                             -->
-  <!-- ===================================================================== -->
-
-  <!-- 1. OLED DISPLAY (SH1106) -->
+  <!-- 1. OLED DISPLAY -->
   <g filter="url(#shadow)">
     <rect x="25" y="76" width="205" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="40" y="86" width="175" height="26" rx="6" fill="#dbeafe"/>
     <text x="127" y="104" text-anchor="middle" fill="#0b3d75" font-size="13.5" font-weight="700">1,3" OLED Display (I2C)</text>
-    <!-- Platine -->
     <rect x="52" y="120" width="150" height="132" rx="6" fill="#1d4ed8"/>
     <rect x="62" y="146" width="130" height="84" rx="3" fill="#020617"/>
     <text x="127" y="182" text-anchor="middle" fill="#4ade80" font-size="16" font-weight="700">Willkommen!</text>
     <text x="127" y="208" text-anchor="middle" fill="#4ade80" font-size="18" font-weight="700">:)</text>
-    <!-- Pin-Beschriftung -->
     <text x="68" y="138" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">VCC</text>
     <text x="104" y="138" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">GND</text>
     <text x="140" y="138" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">SCL</text>
     <text x="176" y="138" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">SDA</text>
-    <!-- Pins unten -->
     <circle cx="68" cy="265" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
     <circle cx="104" cy="265" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
     <circle cx="140" cy="265" r="4.5" fill="#eab308" stroke="#ffffff" stroke-width="1.2"/>
     <circle cx="176" cy="265" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
   </g>
 
-  <!-- 2. DREHGEBER (KY-040) -->
+  <!-- 2. DREHGEBER KY-040 -->
   <g filter="url(#shadow)">
     <rect x="265" y="76" width="230" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="280" y="86" width="200" height="26" rx="6" fill="#dbeafe"/>
     <text x="380" y="104" text-anchor="middle" fill="#0b3d75" font-size="13.5" font-weight="700">Drehgeber (KY-040)</text>
-    <!-- Platine -->
     <rect x="292" y="122" width="176" height="126" rx="6" fill="#1e3a8a"/>
     <rect x="335" y="132" width="90" height="82" rx="6" fill="#94a3b8"/>
     <circle cx="380" cy="173" r="30" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
     <circle cx="380" cy="173" r="18" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
-    <!-- Pin-Labels -->
     <text x="305" y="238" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">VCC</text>
     <text x="342" y="238" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">GND</text>
     <text x="379" y="238" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">CLK</text>
     <text x="416" y="238" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">DT</text>
     <text x="453" y="238" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">SW</text>
-    <!-- Pins unten -->
     <circle cx="305" cy="265" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
     <circle cx="342" cy="265" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
     <circle cx="379" cy="265" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
@@ -229,7 +188,7 @@
     <circle cx="876" cy="265" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
   </g>
 
-  <!-- 5. ULTRASCHALL HC-SR04 (Links Mitte) -->
+  <!-- 5. ULTRASCHALL HC-SR04 -->
   <g filter="url(#shadow)">
     <rect x="25" y="346" width="222" height="158" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="38" y="355" width="196" height="24" rx="6" fill="#dbeafe"/>
@@ -249,7 +208,7 @@
     <circle cx="240" cy="480" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
   </g>
 
-  <!-- 6. SG90 MICRO-SERVO (Links Unten) -->
+  <!-- 6. SG90 SERVO -->
   <g filter="url(#shadow)">
     <rect x="25" y="520" width="222" height="150" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="38" y="529" width="196" height="24" rx="6" fill="#dbeafe"/>
@@ -266,20 +225,17 @@
     <circle cx="240" cy="650" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
   </g>
 
-  <!-- 7. WEMOS D1 MINI (Zentrum) -->
+  <!-- 7. WEMOS D1 MINI -->
   <g filter="url(#shadow)">
     <rect x="495" y="392" width="190" height="236" rx="14" fill="url(#pcbBlue)" stroke="#082f49" stroke-width="2"/>
-    <!-- Antenne oben -->
     <rect x="518" y="398" width="144" height="32" rx="4" fill="#0f172a"/>
     <path d="M 526 422 L 526 406 L 542 406 L 542 422 L 558 422 L 558 406 L 574 406 L 574 422 L 590 422 L 590 406 L 606 406" fill="none" stroke="#eab308" stroke-width="2.5"/>
-    <!-- ESP-12F Modul -->
     <rect x="536" y="444" width="108" height="106" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
     <text x="590" y="492" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">ESP8266</text>
     <text x="590" y="512" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">Wemos D1</text>
     <text x="590" y="582" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">Wemos</text>
     <text x="590" y="606" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">D1 Mini</text>
 
-    <!-- Linke Pins (y = 430, 455, 480, 505, 530, 555, 580, 605) -->
     <g fill="#ffffff" font-size="11" font-weight="700">
       <text x="512" y="434">RST</text>
       <text x="512" y="459">A0</text>
@@ -290,7 +246,6 @@
       <text x="512" y="584">D8</text>
       <text x="512" y="609">3V3</text>
     </g>
-    <!-- Rechte Pins -->
     <g fill="#ffffff" font-size="11" font-weight="700" text-anchor="end">
       <text x="668" y="434">TX</text>
       <text x="668" y="459">RX</text>
@@ -301,8 +256,6 @@
       <text x="668" y="584">G</text>
       <text x="668" y="609">5V</text>
     </g>
-
-    <!-- Lötaugen Links -->
     <g stroke="#eab308" stroke-width="2">
       <circle cx="495" cy="430" r="4.5" fill="#1e293b"/>
       <circle cx="495" cy="455" r="4.5" fill="#1e293b"/>
@@ -312,9 +265,6 @@
       <circle cx="495" cy="555" r="4.5" fill="#2563eb"/>
       <circle cx="495" cy="580" r="4.5" fill="#2563eb"/>
       <circle cx="495" cy="605" r="4.5" fill="#ea580c"/>
-    </g>
-    <!-- Lötaugen Rechts -->
-    <g stroke="#eab308" stroke-width="2">
       <circle cx="685" cy="430" r="4.5" fill="#b45309"/>
       <circle cx="685" cy="455" r="4.5" fill="#0891b2"/>
       <circle cx="685" cy="480" r="4.5" fill="#eab308"/>
@@ -326,14 +276,13 @@
     </g>
   </g>
 
-  <!-- 8. 4-KANAL PEGELWANDLER (3,3V <-> 5V) -->
+  <!-- 8. PEGELWANDLER -->
   <g filter="url(#shadow)">
     <rect x="815" y="346" width="215" height="206" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="828" y="355" width="189" height="26" rx="6" fill="#dbeafe"/>
     <text x="922" y="373" text-anchor="middle" fill="#0b3d75" font-size="13" font-weight="700">Pegelwandler (3,3V &#8596; 5V)</text>
     <rect x="832" y="392" width="180" height="150" rx="6" fill="#1d4ed8"/>
     <text x="922" y="472" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700">4-Kanal</text>
-    <!-- Links LV -->
     <g fill="#ffffff" font-size="10.5" font-weight="700">
       <text x="844" y="414">LV</text>
       <text x="844" y="444">GND</text>
@@ -341,7 +290,6 @@
       <text x="844" y="504">LV2</text>
       <text x="844" y="534">LV3</text>
     </g>
-    <!-- Rechts HV -->
     <g fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="end">
       <text x="1000" y="414">HV</text>
       <text x="1000" y="444">GND</text>
@@ -361,20 +309,26 @@
     <circle cx="1030" cy="530" r="4.5" fill="#b45309" stroke="#ffffff" stroke-width="1.2"/>
   </g>
 
-  <!-- 9. 10 kOhm PULL-UP WIDERSTAND -->
+  <!-- 9. 10 kOhm PULL-UP WIDERSTAND (Links neben COIN-Leitung bei x=1045) -->
   <g filter="url(#shadow)">
-    <rect x="975" y="160" width="145" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-    <text x="1047" y="187" text-anchor="middle" fill="#0b3d75" font-size="13" font-weight="700">10 k&#937; (Pull-up)</text>
-    <line x1="1090" y1="215" x2="1090" y2="238" stroke="#dc2626" stroke-width="3.2"/>
-    <rect x="1081" y="238" width="18" height="58" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="1.8"/>
-    <line x1="1081" y1="250" x2="1099" y2="250" stroke="#78350f" stroke-width="3"/>
-    <line x1="1081" y1="262" x2="1099" y2="262" stroke="#1e293b" stroke-width="3"/>
-    <line x1="1081" y1="274" x2="1099" y2="274" stroke="#ea580c" stroke-width="3"/>
-    <line x1="1081" y1="286" x2="1099" y2="286" stroke="#eab308" stroke-width="3"/>
-    <line x1="1090" y1="296" x2="1090" y2="325" stroke="#64748b" stroke-width="3.2"/>
+    <rect x="915" y="160" width="165" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="997" y="180" text-anchor="middle" fill="#0b3d75" font-size="13" font-weight="700">10 k&#937; Pull-up</text>
+    <text x="997" y="196" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">5V (HV) &#8594; COIN</text>
+
+    <path d="M 1045 236 L 1045 222 L 1072 222 L 1072 245" fill="none" stroke="#64748b" stroke-width="3.2"/>
+    <circle cx="1072" cy="245" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+
+    <rect x="1035" y="236" width="20" height="58" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="1.8"/>
+    <line x1="1035" y1="248" x2="1055" y2="248" stroke="#78350f" stroke-width="3"/>
+    <line x1="1035" y1="260" x2="1055" y2="260" stroke="#1e293b" stroke-width="3"/>
+    <line x1="1035" y1="272" x2="1055" y2="272" stroke="#ea580c" stroke-width="3"/>
+    <line x1="1035" y1="284" x2="1055" y2="284" stroke="#eab308" stroke-width="3"/>
+
+    <circle cx="1045" cy="312" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+    <text x="1034" y="316" text-anchor="end" fill="#dc2626" font-size="10.5" font-weight="700">5V (HV)</text>
   </g>
 
-  <!-- 10. MÜNZPRÜFER (CH-926 / HX-916) -->
+  <!-- 10. MÜNZPRÜFER -->
   <g filter="url(#shadow)">
     <rect x="1145" y="76" width="230" height="390" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="1162" y="88" width="196" height="28" rx="6" fill="#dbeafe"/>
@@ -394,7 +348,7 @@
     <text x="1164" y="399" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">GND</text>
   </g>
 
-  <!-- 11. STEP-DOWN-WANDLER (12V -> 5V) + 470 µF ELKO -->
+  <!-- 11. LM2596 + 470 µF -->
   <g filter="url(#shadow)">
     <rect x="815" y="576" width="265" height="106" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <rect x="838" y="586" width="220" height="64" rx="6" fill="#1d4ed8"/>
@@ -422,12 +376,9 @@
     <text x="1285" y="606" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">12V DC</text>
     <text x="1285" y="630" text-anchor="middle" fill="#cbd5e1" font-size="15" font-weight="600">Netzteil</text>
     <rect x="1165" y="578" width="54" height="24" rx="4" fill="#dc2626"/>
-    <text x="1192" y="594" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">+12V</text>
-    <rect x="1165" y="623" width="54" height="24" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
-    <text x="1192" y="639" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">GND</text>
   </g>
 
-  <!-- BOX 1: PIN-BELEGUNG (KURZFASSUNG) -->
+  <!-- BOX 1: PIN-BELEGUNG -->
   <g filter="url(#shadow)">
     <rect x="20" y="726" width="535" height="278" rx="12" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
     <path d="M 20 738 Q 20 726 32 726 L 543 726 Q 555 726 555 738 L 555 762 L 20 762 Z" fill="#1e40af"/>
@@ -494,7 +445,7 @@
     </g>
   </g>
 
-  <!-- BOX 3: KABELFARBEN (LEGENDE) -->
+  <!-- BOX 3: KABELFARBEN -->
   <g filter="url(#shadow)">
     <rect x="1024" y="726" width="356" height="278" rx="12" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
     <path d="M 1024 738 Q 1024 726 1036 726 L 1368 726 Q 1380 726 1380 738 L 1380 762 L 1024 762 Z" fill="#1e40af"/>
@@ -513,4 +464,3 @@
     </g>
   </g>
 </svg>
-
