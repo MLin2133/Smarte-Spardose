@@ -14,7 +14,7 @@ Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingewor
 * **Smart-Lock mit PIN-Code & Notentriegelung:** Elektronische Schubladen-Verriegelung per `SG90`-Servo – Öffnung wahlweise über 4-stelligen PIN-Code am Gerät oder per Klick im Web-Dashboard für 10 Sekunden (inkl. mechanischer Notentriegelung von außen bei Stromausfall).
 * **8 OLED-Ansichten & Drehgeber-Steuerung:** Direktes Blättern durch Guthaben, Statistik, 3 Spar-Töpfe, Töne, PIN-geschütztes Leeren, WLAN-Info, PIN-Entriegelung und interaktives Spar-Spiel (*Daily Quest*).
 * **Zero-Hardcode Setup & JSON-Backup:** Alle Zugangsdaten, Passwörter, Spar-Töpfe und PIN werden bequem über einen Einrichtungs-Assistenten im Browser (`http://spardose.local`) konfiguriert und lassen sich komplett als JSON-Backup (`spardose_pro_backup.json`) sichern/wiederherstellen.
-* **Komfortable Verwaltung & OTA-Updates:** Passwortgeschützte Einstellungen inkl. **Admin-/OTA-Passwortänderung**, **WLAN-Reset**, **Werks-Reset**, **ESP-Neustart**, **CSV-Export** (`spardose_historie.csv`) sowie kabellosem **Browser-Firmware-Update (`.bin`-Upload)** und **ArduinoOTA**.
+* **Komfortable Verwaltung, integrierte Anleitung & OTA-Updates:** Passwortgeschützte Einstellungen inkl. **Admin-/OTA-Passwortänderung**, **WLAN-Reset**, **Werks-Reset**, **ESP-Neustart**, **CSV-Export** (`spardose_historie.csv`), direkt im Browser abrufbarer Bedienungsanleitung (`http://spardose.local`) sowie kabellosem **Browser-Firmware-Update (`.bin`-Upload)** und **ArduinoOTA**.
 
 ---
 
@@ -55,7 +55,6 @@ Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingewor
                             |
                             +----o Pegelwandler HV1  --->  LV1 an Wemos D5
 ```
-
 
 ### Münzprüfer (`CH-926` / `HX-916`) auf Euro-Münzen programmieren
 * **Schalterstellung:** Oberer Schiebeschalter auf **`NO`** (*Normally Open*), unterer Schiebeschalter auf **`FAST` (20 ms)** oder **`MEDIUM` (50 ms)**.
@@ -113,7 +112,7 @@ Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingewor
   * **Wechselgeld-Rechner & Entnahme:** Berechnet die Netto-Einzahlung bei Scheinwechsel und verbucht Entnahmen gezielt aus einem Topf oder anteilig aus allen Töpfen.
   * **Benachrichtigungen, PIN & Zeit:** Schubladen-PIN (`0001–9999`), `ntfy`-Kanal & -Server, Nachtruhe-Zeiten (Standard: `22–7 Uhr`) und NTP-Zeitserver anpassen.
   * **Bedienung, LED & Schublade:** Ton, Nachtruhe, `ntfy`-Push, Status-LED (`AN`/`AUS` sowie Modus `Gesamtziel` vs. `Aktiver Topf`), Test-Ton, Regenbogen-LED-Test, OLED aufwecken und Schublade öffnen (`10s`).
-  * **Wartung & Backup:** JSON-Backup speichern (`spardose_pro_backup.json`) & wiederherstellen, Passwort ändern, Spardose leeren, WLAN zurücksetzen, Werkseinstellungen, ESP-Neustart und direktes `.bin`-Firmware-Update.
+  * **Wartung, Anleitung & Backup:** JSON-Backup speichern (`spardose_pro_backup.json`) & wiederherstellen, Passwort ändern, Spardose leeren, WLAN zurücksetzen, Werkseinstellungen, ESP-Neustart, direktes `.bin`-Firmware-Update sowie vollständige Bedienungsanleitung im Browser (`http://spardose.local`).
 
 *(Mechanische Notentriegelung bei Stromausfall: Rechts hinten unten an der Gehäuseaußenseite durch das `2,5-mm`-Loch das Servo-Ruderhorn mit einer Büroklammer nach vorne schieben.)*
 
@@ -137,7 +136,7 @@ Künftige Updates lassen sich auf drei Wegen ohne USB-Kabel einspielen:
 
 ## 🖨️ 3D-Druck-Gehäuse (OpenSCAD)
 
-Für die **Smarte Spardose Pro** steht ein mehrteiliges, passgenaues **3D-Druck-Gehäuse** (`175 × 155 × 215 mm`, `3,0 mm` Wandstärke, `6,0 mm` Außenkanten-Rundung) in **OpenSCAD** zur Verfügung:
+Für die **Smarte Spardose Pro** steht ein mehrteiliges, passgenaues **3D-Druck-Gehäuse** (`175 × 155 × 215 mm`, `3,0 mm` Wandstärke, `6,0 mm` Außenkanten-Rundung) in **OpenSCAD** zur Verfügung *(stelle sicher, dass **`martin_logo.svg`** beim Rendern im selben Ordner liegt)*:
 
 * **Hauptgehäuse (`spardose_hauptgehaeuse.scad`):**
   * **Linke Kammer (Fallschacht):** Frontausschnitt (`48 × 105 mm`) samt `M4`-Verstärkungsbuchsen für den elektronischen Münzprüfer (`CH-926` / `HX-916`), daneben ein senkrechter **Geldschein-Einwurfschlitz** (`3,2 × 72 mm`), darunter komplett offen zur Schublade sowie eine auf `135 mm` Höhe angebrachte Einschubhalterung für den **HC-SR04 Ultraschallsensor**.
