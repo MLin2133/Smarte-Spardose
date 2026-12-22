@@ -85,15 +85,11 @@ Du musst den Quellcode **nicht** bearbeiten oder neu kompilieren. Alle Einstellu
 Falls du die Firmware lieber manuell einspielen möchtest, kannst du die aktuellste `.bin`-Datei direkt aus dem zentralen Firmware-Ordner herunterladen:
 * 📥 **Direkt-Download:** (https://github.com/MLin2133/Smart-Pro-Flasher/raw/main/firmware/spardose.bin)
 
+2. WLAN & Basis-Setup durchführen
+
+Nach dem ersten Start spannt der ESP8266 für 3 Minuten ein eigenes offenes WLAN auf: Tuerklingel-Setup (ohne Passwort).
 ### Ersteinrichtung nach dem Flashen
 1. Verbinde dich nach dem Neustart mit dem offenen WLAN-Hotspot **`Spardose-Setup`** und hinterlege im Portal (`http://192.168.4.1`) dein 2,4-GHz-Heimnetz.
-2. Öffne anschließend **`http://Spardose.local`** im Browser und durchlaufe den **Ersteinrichtungs-Assistenten**.
-
----
-
-## 🚀 Ersteinrichtung
-
-1. Verbinde dich nach dem Start mit dem offenen WLAN **`Spardose-Setup`** und hinterlege im Portal (`http://192.168.4.1`) dein 2,4-GHz-Heimnetz.
 2. Öffne anschließend **`http://spardose.local`** im Browser und durchlaufe den **Ersteinrichtungs-Assistenten** (Admin-/OTA-Passwort, Sparziel, Schubladen-PIN `0001–9999`, optional Startbetrag & `ntfy`-Kanal).
 
 ---
