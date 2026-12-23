@@ -1,6 +1,6 @@
 # 🐷 Smarte Spardose Pro (ESP8266)
 
-Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingeworfene Euro-Münzen über einen **programmierbaren elektronischen Münzprüfer** sowie Geldscheine über ein **Web-Dashboard** erfasst, dauerhaft im **EEPROM** speichert, auf einem **1,3" SH1106 OLED-Display** darstellt, per **Drehencoder (KY-040)** bedient wird, die Schublade per **SG90-Servo & PIN-Code** verriegelt und Push-Benachrichtigungen (**ntfy**) versendet.
+Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingeworfene Euro-Münzen über einen **programmierbaren elektronischen Münzprüfer** sowie Geldscheine über ein **Web-Dashboard** erfasst, dauerhaft im **EEPROM** speichert, auf einem **OLED-Display (1,3" SH1106)** darstellt, per **Drehencoder (KY-040)** bedient wird, die Schublade per **SG90-Servo & PIN-Code** verriegelt und Push-Benachrichtigungen (**ntfy**) versendet sowie OTA-Updates über ein Webdashboard ermöglicht.
 
 ---
 
