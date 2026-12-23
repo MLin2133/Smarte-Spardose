@@ -14,7 +14,7 @@ Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingewor
 * **Smart-Lock mit PIN-Code & Notentriegelung:** Elektronische Schubladen-Verriegelung per `SG90`-Servo – Öffnung wahlweise über 4-stelligen PIN-Code am Gerät oder per Klick im Web-Dashboard für 10 Sekunden (inkl. mechanischer Notentriegelung von außen bei Stromausfall).
 * **8 OLED-Ansichten & Drehgeber-Steuerung:** Direktes Blättern durch Guthaben, Statistik, 3 Spar-Töpfe, Töne, PIN-geschütztes Leeren, WLAN-Info, PIN-Entriegelung und interaktives Spar-Spiel (*Daily Quest*).
 * **Zero-Hardcode Setup & JSON-Backup:** Alle Zugangsdaten, Passwörter, Spar-Töpfe und PIN werden bequem über einen Einrichtungs-Assistenten im Browser (`http://spardose.local`) konfiguriert und lassen sich komplett als JSON-Backup (`spardose_pro_backup.json`) sichern/wiederherstellen.
-* **Komfortable Verwaltung, integrierte Anleitung & OTA-Updates:** Passwortgeschützte Einstellungen inkl. **Admin-/OTA-Passwortänderung**, **WLAN-Reset**, **Werks-Reset**, **ESP-Neustart**, **CSV-Export** (`spardose_historie.csv`), direkt im Browser abrufbarer Bedienungsanleitung (`http://spardose.local`) sowie kabellosem **Browser-Firmware-Update (`.bin`-Upload)** und **ArduinoOTA**.
+* **Komfortable Verwaltung, integrierte Anleitung & OTA-Updates:** Passwortgeschützte Einstellungen inkl. **Admin-/OTA-Passwortänderung**, **WLAN-Reset**, **Werks-Reset**, **ESP-Neustart**, **CSV-Export** (`spardose_historie.csv`), direkt im Browser abrufbarer Bedienungsanleitung (`http://spardose.local/anleitung`) sowie kabellosem **Browser-Firmware-Update (`.bin`-Upload)** und **ArduinoOTA**.
 
 ---
 
